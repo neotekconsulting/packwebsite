@@ -6,298 +6,27 @@
   <title>PACK — People for Animal Care and Kindness</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="icon" href="favicon.png" type="image/png" sizes="128x128">
+  <link rel="icon" href="https://raw.githubusercontent.com/neotekconsulting/packwebsite/main/favicon.png" type="image/png" sizes="128x128">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #faf8f5;
-      --surface: #ffffff;
-      --text: #1f2937;
-      --text-secondary: #6b7280;
-      --accent: #0d9488;
-      --accent-dark: #0f766e;
-      --teal: #0f766e;
-      --teal-soft: #ccfbf1;
-      --coral: #be123c;
-      --coral-soft: #ffe4e6;
-      --border: #e5e7eb;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.55;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Nav */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 24px;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 22px;
-      letter-spacing: 0.04em;
-    }
-    .logo img {
-      height: 30px;
-      width: 30px;
-      border-radius: 50%;
-      object-fit: contain;
-    }
-    .logo span { color: var(--accent); }
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-    }
-    .nav-links a:not(.btn) {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: color .2s;
-    }
-    .nav-links a:not(.btn):hover { color: var(--text); }
-    .btn {
-      display: inline-block;
-      padding: 12px 18px;
-      border-radius: 14px;
-      background: var(--accent);
-      color: #fff;
-      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: 0.02em;
-      transition: transform .2s, background .2s;
-      border: none;
-      cursor: pointer;
-    }
-    .btn:hover {
-      background: var(--accent-dark);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-    .btn-ghost { background: transparent; color: var(--accent); border: 1px solid var(--border); }
-    .btn-ghost:hover { background: #f0fdfa; border-color: var(--accent); }
-
-    /* Hero */
-    .hero {
-      padding: 64px 0 56px;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 48px;
-      align-items: center;
-    }
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 56px;
-      line-height: 1.1;
-      margin: 0 0 18px;
-      letter-spacing: -0.02em;
-    }
-    .hero h1 em { font-style: italic; color: var(--accent-dark); }
-    .hero p.lead {
-      margin: 0 0 24px;
-      font-size: 18px;
-      color: var(--text-secondary);
-      max-width: 520px;
-    }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-
-    /* Hero art panel */
-    .hero-art {
-      position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-      border: 1px solid var(--border);
-      min-height: 340px;
-      display: grid;
-      place-items: center;
-    }
-    .hero-gradient { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); }
-    .hero-art-inner { text-align: center; padding: 32px; }
-    .hero-mark { font-family: 'Playfair Display', serif; font-size: 76px; font-weight: 700; color: #fff; letter-spacing: 0.02em; }
-    .hero-mark span { color: var(--teal-soft); }
-    .hero-tagline { margin-top: 14px; color: rgba(255,255,255,0.92); font-size: 18px; font-weight: 500; line-height: 1.35; }
-
-    /* Stats */
-    .stats {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      padding: 28px 0;
-    }
-    .stat h3 { margin: 0; font-size: 28px; letter-spacing: -0.01em; }
-    .stat p { margin: 4px 0 0; font-size: 13px; color: var(--text-secondary); }
-
-    /* Programs */
-    .programs { padding: 56px 0; }
-    .section-header { margin-bottom: 28px; }
-    .section-header h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 36px;
-      margin: 0 0 10px;
-    }
-    .section-header p { margin: 0; color: var(--text-secondary); font-size: 16px; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform .25s, box-shadow .25s;
-    }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(0,0,0,0.06); }
-    .card-img {
-      height: 220px;
-      background: #f3f4f6;
-      overflow: hidden;
-    }
-    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-body { padding: 22px; }
-    .card-body h3 { margin: 0 0 8px; font-size: 18px; }
-    .card-body p { margin: 0; font-size: 14px; color: var(--text-secondary); }
-
-    /* CTA */
-    .cta {
-      padding: 56px 0;
-    }
-    .cta-box {
-      background: linear-gradient(135deg, #0f766e 0%, #0b685f 100%);
-      color: #fff;
-      border-radius: 24px;
-      padding: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .cta-box h2 { margin: 0 0 8px; font-family: 'Playfair Display', serif; font-size: 32px; }
-    .cta-box p { margin: 0; opacity: 0.85; max-width: 540px; font-size: 16px; }
-    .cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn-white { background: #fff; color: var(--teal); }
-    .btn-white:hover { background: #f0fdfa; }
-    .btn-glass { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
-
-    /* Get Involved */
-    .involved { padding: 56px 0; }
-    .involved-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-    }
-    .tile {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px;
-      display: flex;
-      gap: 18px;
-      align-items: flex-start;
-      transition: transform .25s, box-shadow .25s;
-    }
-    .tile:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(0,0,0,0.06); }
-    .icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-    .tile h4 { margin: 0 0 6px; font-size: 16px; }
-    .tile p { margin: 0; font-size: 13px; color: var(--text-secondary); }
-
-    /* Contact bar */
-    .contact {
-      background: #fff;
-      padding: 32px 0;
-      border-top: 1px solid var(--border);
-    }
-    .contact-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .contact-inner a { font-size: 14px; color: var(--text-secondary); }
-    .contact-inner strong { color: var(--text); }
-    .contact-row { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-    .contact-row .contact-inner { flex: 1; }
-    .contact-logo img { height: 84px; width: 84px; border-radius: 50%; object-fit: contain; display: block; }
-
-    /* Footer */
-    footer {
-      padding: 22px 0 28px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-secondary);
-      border-top: 1px solid var(--border);
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .cards { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .cta-box { flex-direction: column; text-align: left; }
-      .involved-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+  <div class="gala-banner">
+    Join us Friday, September 11th for our 4th Annual Party with a Purpose Gala! <a href="http://www.Fundraiser.support/2026PackGala" target="_blank" rel="noopener">Click here to register and buy tickets now</a>.
+  </div>
+
   <nav>
     <div class="nav-inner">
-      <a href="#" class="logo"><img src="assets/logo-nav.png" alt="PACK seal logo" />P<span>A</span>CK</a>
+      <a href="index.html" class="logo"><img src="https://raw.githubusercontent.com/neotekconsulting/packwebsite/main/assets/logo-nav.png" alt="PACK seal logo" />P<span>A</span>CK</a>
       <div class="nav-links">
-        <a href="#mission">Mission</a>
-        <a href="#programs">Programs</a>
-        <a href="#impact">Impact</a>
-        <a href="#involved">Get Involved</a>
-        <a href="https://www.packgives.org/donate" target="_blank" rel="noopener" class="btn">Donate Now</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="index.html#assistance">Apply for Assistance</a>
+        <a href="adopt.html">Pets for Adoption</a>
+        <a href="foster.html">Foster / Adopt</a>
+        <a href="index.html#involved">Volunteer</a>
+        <a href="index.html#contact">Contact Us</a>
+        <a href="donate.html#give" class="btn">Donate Now</a>
       </div>
     </div>
   </nav>
@@ -306,11 +35,11 @@
     <div class="container">
       <div class="hero-grid">
         <div>
-          <h1>Making a difference for <em>animals</em> and their humans.</h1>
-          <p class="lead">PACK is a community-driven organization providing financial aid for veterinary care, rescue services, and support for pets and people across Washington.</p>
+          <h1>Making a difference for <em>animals</em>, and often their humans.</h1>
+          <p class="lead">PACK is a community-driven organization providing financial aid for veterinary care, foster-based dog rescue, and support for like-minded animal welfare nonprofits across Washington.</p>
           <div class="hero-actions">
-            <a href="https://www.packgives.org/donate" target="_blank" rel="noopener" class="btn">Donate Now</a>
-            <a href="#mission" class="btn btn-ghost">Our Mission</a>
+            <a href="donate.html#give" class="btn">Donate Now</a>
+            <a href="#assistance" class="btn btn-ghost">Apply for Assistance</a>
           </div>
         </div>
         <div class="hero-art hero-gradient">
@@ -323,30 +52,32 @@
     </div>
   </section>
 
-  <section class="stats">
+  <section class="section" style="padding-top:0;">
     <div class="container">
-      <div class="stats-grid">
-        <div class="stat">
-          <h3>150+</h3>
-          <p>Dogs rescued & rehomed in 2023</p>
-        </div>
-        <div class="stat">
-          <h3>3</h3>
-          <p>Owner groups served</p>
-        </div>
-        <div class="stat">
-          <h3>48h</h3>
-          <p>Typical medical request response</p>
-        </div>
-        <div class="stat">
-          <h3>2024</h3>
-          <p>On track to exceed 150 rescues</p>
-        </div>
+      <div class="section-header">
+        <h2>Our mission</h2>
+      </div>
+      <div class="prose">
+        <p>PACK is a community driven organization that aims to make a difference in the lives of animals, and often their humans, every single day. We do this through several vital programs that we believe are making a meaningful impact.</p>
+        <p>First, and foremost, is our <strong>financial aid to pet owners</strong> in three primary categories: seniors, low-income/no income, and the unhoused. Our medical grants allow these pet owners to often receive life-saving veterinary care for their beloved pets who would otherwise suffer.</p>
+        <p>Secondly, we are deeply involved in <strong>dog rescue</strong>, working as a foster-based refuge for unwanted dogs of all ages, many with serious medical issues thus turned away from other rescue groups. We provided rescue and rehoming to over 150 dogs in 2023 and expect to exceed that number in 2024.</p>
+        <p>Finally, we support the work of <strong>other like-minded non-profit organizations</strong> because we believe wholeheartedly in collaboration to further and positively impact animal welfare in our communities.</p>
       </div>
     </div>
   </section>
 
-  <section id="programs" class="programs">
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat"><h3>150+</h3><p>Dogs rescued & rehomed in 2023</p></div>
+        <div class="stat"><h3>3</h3><p>Core owner categories served</p></div>
+        <div class="stat"><h3>48h</h3><p>Typical medical request response time</p></div>
+        <div class="stat"><h3>$275</h3><p>Standard pet adoption fee</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs" class="section">
     <div class="container">
       <div class="section-header">
         <h2>How we help</h2>
@@ -354,81 +85,75 @@
       </div>
       <div class="cards">
         <div class="card">
-          <div class="card-img">
-            <img src="assets/piper-hospital.png" alt="Veterinary care and outreach" />
-          </div>
+          <div class="card-img"><img src="https://raw.githubusercontent.com/neotekconsulting/packwebsite/main/assets/piper-hospital.png" alt="Veterinary care and outreach" /></div>
           <div class="card-body">
             <h3>Vet Care</h3>
-            <p>Financial grants for life-saving veterinary care for seniors, low-income, and unhoused pet owners who would otherwise go without.</p>
+            <p>We help provide funds for medical care to those in need, and can direct people to other resources that may be helpful to their specific situation.</p>
           </div>
         </div>
         <div class="card">
-          <div class="card-img">
-            <img src="assets/dog-cart.png" alt="Dog rescue and transport" />
-          </div>
+          <div class="card-img"><img src="https://raw.githubusercontent.com/neotekconsulting/packwebsite/main/assets/dog-cart.png" alt="Dog rescue and transport" /></div>
           <div class="card-body">
             <h3>Homeless Outreach</h3>
-            <p>Monthly &ldquo;Pay What You Can&rdquo; pop-ups and supplies for pets living in homeless and low-income communities across the region.</p>
+            <p>We provide funds for medical services and supplies to pets living in the homeless and low-income communities through monthly &ldquo;Pay What You Can&rdquo; pop-ups.</p>
           </div>
         </div>
         <div class="card">
-          <div class="card-img">
-            <img src="assets/rescue-mission.jpeg" alt="Non-profit support and collaboration" />
-          </div>
+          <div class="card-img"><img src="https://raw.githubusercontent.com/neotekconsulting/packwebsite/main/assets/rescue-mission.jpeg" alt="Non-profit support and collaboration" /></div>
           <div class="card-body">
             <h3>Non-Profit Support</h3>
-            <p>We partner with like-minded organizations to expand impact and improve animal welfare through collaboration, not duplication.</p>
+            <p>We work with other local non-profits to assist them in their efforts to aid animals in need &mdash; because collaboration multiplies impact.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="impact" class="cta">
+  <section id="assistance" class="cta">
     <div class="container">
       <div class="cta-box">
         <div>
-          <h2>Every dollar goes further</h2>
-          <p>We believe in collaboration and transparency. Join us in supporting pets and their people where needs are highest.</p>
+          <h2>Need medical assistance for your pet?</h2>
+          <p>We recommend applying for as many services as you qualify for. We are currently receiving a very high volume of requests, and it may take up to 48 hours for us to respond &mdash; thank you for your patience. ❤️</p>
         </div>
         <div class="cta-actions">
-          <a href="https://www.packgives.org/donate" target="_blank" rel="noopener" class="btn btn-white">Donate</a>
-          <a href="#involved" class="btn btn-glass">Volunteer</a>
+          <a href="https://form.jotform.com/220595969943070" target="_blank" rel="noopener" class="btn btn-white">Application for Medical Assistance</a>
+          <a href="https://www.packgives.org/_files/ugd/e72884_7401fea8a61946deb1c46b2d81f678de.pdf" target="_blank" rel="noopener" class="btn btn-glass">Additional Assistance Resources</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="involved" class="involved">
+  <section id="involved" class="section">
     <div class="container">
       <div class="section-header">
         <h2>Get involved</h2>
-        <p>Whether you can give time, funds, or help promote our cause — there&rsquo;s a place for you.</p>
+        <p>Whether you can give time, funds, or help promote our cause &mdash; there&rsquo;s a place for you.</p>
       </div>
       <div class="involved-grid">
         <a href="https://airtable.com/embed/app8f4qcC7HpCc1zo/shr1BGEtt0eeSVw9p?backgroundColor=gray" target="_blank" rel="noopener" class="tile">
           <div class="icon">🤝</div>
           <div>
             <h4>Volunteer</h4>
-            <p>Foster a homeless pet, help with transport, or assist with administrative tasks. Every hand helps.</p>
+            <p>From fostering a homeless pet to helping transport animals or supplies, to administrative tasks &mdash; fill out our volunteer application and a coordinator will be in touch.</p>
           </div>
         </a>
-        <a href="https://form.jotform.com/220595969943070" target="_blank" rel="noopener" class="tile">
-          <div class="icon">📋</div>
+        <a href="foster.html" class="tile">
+          <div class="icon">🐾</div>
           <div>
-            <h4>Apply for Medical Help</h4>
-            <p>Need veterinary financial assistance? Fill out our application and we&rsquo;ll review your request.</p>
+            <h4>Foster or Adopt</h4>
+            <p>We need wonderful fosters for our puppies and dogs &mdash; we cover vet expenses and food. Or browse pets currently available for adoption.</p>
           </div>
         </a>
         <a href="mailto:packcares@gmail.com" class="tile">
-          <div class="icon">📧</div>
+          <div class="icon coral">📧</div>
           <div>
             <h4>General Inquiries</h4>
-            <p>Questions, partnership ideas, or general outreach — reach out anytime.</p>
+            <p>Questions, partnership ideas, or general outreach &mdash; reach out any time at packcares@gmail.com.</p>
           </div>
         </a>
         <a href="https://www.packgives.org/_files/ugd/e72884_7401fea8a61946deb1c46b2d81f678de.pdf" target="_blank" rel="noopener" class="tile">
-          <div class="icon">📎</div>
+          <div class="icon coral">📎</div>
           <div>
             <h4>Other Resources</h4>
             <p>Not sure where to start? Browse our curated list of additional assistance resources.</p>
@@ -438,19 +163,24 @@
     </div>
   </section>
 
-  <section class="contact">
+  <section id="contact" class="contact">
     <div class="container">
       <div class="contact-row">
         <div class="contact-logo">
-          <img src="assets/logo-contact.png" alt="PACK seal logo" />
+          <img src="https://raw.githubusercontent.com/neotekconsulting/packwebsite/main/assets/logo-contact.png" alt="PACK seal logo" />
         </div>
         <div class="contact-inner">
-          <div>
-            <strong>PACK</strong> · People for Animal Care and Kindness<br>
-            PO Box 1190, Gig Harbor, WA 98335
-          </div>
-          <a href="mailto:packcares@gmail.com">packcares@gmail.com</a>
+          <div><strong>PACK</strong> &middot; People for Animal Care and Kindness</div>
+          <div>Address: PO Box 1190, Gig Harbor, WA 98335</div>
+          <a href="mailto:packcares@gmail.com">Email: packcares@gmail.com</a>
           <div>EIN: 82-1575597</div>
+          <div class="contact-meta">
+            <span style="font-size:13px;color:var(--text-secondary);">For general questions only &mdash; for medical requests, please use the application above.</span>
+            <div class="social-icons">
+              <a href="http://www.instagram.com/pack4love" target="_blank" rel="noopener" title="Instagram"><img src="https://static.wixstatic.com/media/da7ef6dd1302486c9a67baebe4b364bc.png" alt="Instagram" /></a>
+              <a href="https://www.facebook.com/pack4love" target="_blank" rel="noopener" title="Facebook"><img src="https://static.wixstatic.com/media/e0678ef25486466ba65ef6ad47b559e1.png" alt="Facebook" /></a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -458,7 +188,7 @@
 
   <footer>
     <div class="container">
-      PACK is a 501(c)(3) nonprofit dedicated to pets and people. Built as a modern mockup for review.
+      PACK &middot; People for Animal Care &amp; Kindness is a 501(c)(3) nonprofit. EIN 82-1575597. &copy; 2024 People for Animal Care &amp; Kindness.
     </div>
   </footer>
 </body>
