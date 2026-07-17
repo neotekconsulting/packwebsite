@@ -42,10 +42,39 @@
             <a href="#assistance" class="btn btn-ghost">Apply for Assistance</a>
           </div>
         </div>
-        <div class="hero-art hero-gradient">
-          <div class="hero-art-inner">
-            <div class="hero-mark">P<span>A</span>CK</div>
-            <div class="hero-tagline">People for Animal<br>Care and Kindness</div>
+        <div class="hero-art" id="hero-rotator">
+          <div class="hero-rotator">
+            <div class="hero-slide is-active hero-gradient">
+              <div class="hero-art-inner">
+                <div class="hero-mark">P<span>A</span>CK</div>
+                <div class="hero-tagline">People for Animal<br>Care and Kindness</div>
+              </div>
+            </div>
+            <div class="hero-slide">
+              <img src="https://raw.githubusercontent.com/neotekconsulting/packwebsite/main/assets/piper-hospital.png" alt="Vet care for pets in need" />
+              <div class="hero-slide-caption">Life-saving vet care for pets who need it most</div>
+            </div>
+            <div class="hero-slide hero-gradient-coral">
+              <div class="hero-art-inner">
+                <div class="hero-mark" style="font-size:56px;">150+</div>
+                <div class="hero-tagline">Dogs rescued &amp; rehomed in 2023</div>
+              </div>
+            </div>
+            <div class="hero-slide">
+              <img src="https://raw.githubusercontent.com/neotekconsulting/packwebsite/main/assets/dog-cart.png" alt="Homeless outreach pop-up" />
+              <div class="hero-slide-caption">Monthly &ldquo;Pay What You Can&rdquo; pop-ups for pets in need</div>
+            </div>
+            <div class="hero-slide">
+              <img src="https://raw.githubusercontent.com/neotekconsulting/packwebsite/main/assets/rescue-mission.jpeg" alt="Partnering with local nonprofits" />
+              <div class="hero-slide-caption">Partnering with local nonprofits to do more, together</div>
+            </div>
+            <div class="hero-dots">
+              <button class="hero-dot is-active" data-index="0" aria-label="Slide 1"></button>
+              <button class="hero-dot" data-index="1" aria-label="Slide 2"></button>
+              <button class="hero-dot" data-index="2" aria-label="Slide 3"></button>
+              <button class="hero-dot" data-index="3" aria-label="Slide 4"></button>
+              <button class="hero-dot" data-index="4" aria-label="Slide 5"></button>
+            </div>
           </div>
         </div>
       </div>
@@ -191,5 +220,37 @@
       PACK &middot; People for Animal Care &amp; Kindness is a 501(c)(3) nonprofit. EIN 82-1575597. &copy; 2024 People for Animal Care &amp; Kindness.
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var rotator = document.getElementById('hero-rotator');
+      if (!rotator) return;
+      var slides = rotator.querySelectorAll('.hero-slide');
+      var dots = rotator.querySelectorAll('.hero-dot');
+      var current = 0;
+      var timer;
+      var intervalMs = 12000;
+
+      function show(index) {
+        slides.forEach(function (s, i) { s.classList.toggle('is-active', i === index); });
+        dots.forEach(function (d, i) { d.classList.toggle('is-active', i === index); });
+        current = index;
+      }
+      function next() { show((current + 1) % slides.length); }
+      function start() { stop(); timer = setInterval(next, intervalMs); }
+      function stop() { clearInterval(timer); }
+
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          show(parseInt(dot.getAttribute('data-index'), 10));
+          start();
+        });
+      });
+      rotator.addEventListener('mouseenter', stop);
+      rotator.addEventListener('mouseleave', start);
+
+      if (slides.length > 1) start();
+    })();
+  </script>
 </body>
 </html>
